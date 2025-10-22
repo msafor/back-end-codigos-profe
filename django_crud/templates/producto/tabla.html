@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}
+    Productos
+{% endblock title %}
+
+{% block contenido %}
+
+    <div class="mb-4">
+        <a href="{% url 'crear_producto' %}" class="btn btn-info">Crear Producto</a>
+    </div>
+
+    
+    {% if messages %}
+        <div class="mensajes">
+            
+            {% for m in messages %}
+                <div class="text-danger">
+                    {{ m }}
+                </div>
+            {% endfor %}
+                
+        </div>
+    {% endif %}
+        
+    
+    {% if productos %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                    <th>Tipo Producto</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                {% for p in productos %}
+                    <tr>
+                        <td>{{p.id}}</td>
+                        <td>{{p.nombre}}</td>
+                        <td>{{p.stock}}</td>
+                        <td>{{p.precio}}</td>
+                        <td>{{p.tipoProducto}}</td>
+                        <td>
+                            <a href="{% url 'actualizar_producto' p.id %}" >
+                                <i class="bi bi-pencil-square text-warning"></i>
+                            </a>
+                             <a href="{% url 'eliminar_producto' p.id %}" 
+                             onclick="return confirm('Estás seguro que quieres Eliminar este Producto??')">
+                                <i class="bi bi-trash text-danger"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        No hay Productos agregados aún
+    {% endif %}
+        
+{% endblock contenido %}

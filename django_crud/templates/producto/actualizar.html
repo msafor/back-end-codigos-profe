@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}
+    Actualizar Producto
+{% endblock title %}
+
+{% block contenido %}
+<!-- PASO 1: tener una etiqueta FORM y dejar DENTRO todos los elementos que queramos
+ que envíen su valor a Python (al views.py) -->
+ <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{producto.id}}">
+    ACTUALIZAR PRODUCTO
+    <div>
+        <label for="nombre">Nombre </label>
+        <!-- PASO 2: el elemento que quieras que envíe su valor DEBE TENER UN NAME para que se pueda
+         recibir en views de Python.. el valor que le des en name servirá para reconocerlo en Python -->
+        <input type="text" id="nombre" name="nombre" value="{{producto.nombre}}">
+    </div>
+    <div>
+        <label for="stock">Stock <label>
+        <input type="number" id="stock" name="stock" value="{{producto.stock}}">
+    </div>
+    <div>
+        <label for="precio">Precio </label>
+        <input type="number" id="precio" name="precio" value="{{producto.precio}}">
+    </div>
+    <div>
+        <label for="tipoProducto">Tipo de Producto</label>
+        <select name="tipoProductoId" id="tipoProducto">
+{% comment %}
+    Para que se muestre seleccionado el tipoProducto del producto que estamos actualizando,
+    necesitaremos comparar el producto.tipoProducto.id con el id del tipoProducto que se está recorriendo.
+{% endcomment %}
+
+            {% for tp in listaTP %}
+            
+                {% if producto.tipoProducto.id == tp.id %}
+                    <option value="{{tp.id}}" selected>{{tp.nombre}}</option>
+                {% else %}
+                    <option value="{{tp.id}}" >{{tp.nombre}}</option>
+                {% endif %}    
+                
+            {% endfor %}
+                
+        </select>
+    </div>
+    
+    <div class="mt-2">
+        <button class="btn btn-success">Actualizar</button>
+    </div>
+ </form>
+        
+{% endblock contenido %}

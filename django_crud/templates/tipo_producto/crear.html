@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}
+    Home
+{% endblock title %}
+
+{% block contenido %}
+<!-- PASO 1: tener una etiqueta FORM y dejar DENTRO todos los elementos que queramos
+ que envíen su valor a Python (al views.py) -->
+ <form method="post">
+    {% csrf_token %}
+    CREAR TIPO DE PRODUCTO
+    <div>
+        <label for="nombre">Nombre</label>
+        <!-- PASO 2: el elemento que quieras que envíe su valor DEBE TENER UN NAME para que se pueda
+         recibir en views de Python.. el valor que le des en name servirá para reconocerlo en Python -->
+        <input type="text" id="nombre" name="nombre">
+    </div>
+    
+    <div class="mt-2">
+        <!-- PASO 3: tener un button o un input type="submit" para que envíe el form -->
+        <button class="btn btn-success">Crear</button>
+    </div>
+ </form>
+        
+{% endblock contenido %}

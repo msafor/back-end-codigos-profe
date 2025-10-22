@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+    <div class="mt-5">
+        <div class="alert alert-info display-1 text-center">
+            {{ tipo }} Proyecto
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.as_div }}
+
+            <button class="btn btn-success">{{ tipo }} Proyecto</button>
+        </form>
+    </div>
+{% endblock contenido %}

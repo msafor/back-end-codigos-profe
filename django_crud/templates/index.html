@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}
+    Home
+{% endblock title %}
+
+{% block contenido %}
+    <a href="{% url 'tipo-productos' %}" class="btn btn-info">Tipo Producto</a>
+    <a href="{% url 'productos' %}" class="btn btn-info">Producto</a>
+{% endblock contenido %}
+    
